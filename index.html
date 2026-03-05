@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Slides — Complete Beginner Tutorial</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230a0f1c'/><text x='12' y='68' font-size='60' font-weight='700' font-family='system-ui' fill='%2300ffcc'>F</text><text x='52' y='68' font-size='60' font-weight='700' font-family='system-ui' fill='%23ff00aa'>S</text></svg>">
+
+    <!-- Fonts: Clash Display (display) + Satoshi (body) from Fontshare -->
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400;500;600;700&f[]=satoshi@400;500;600;700&display=swap">
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (NEON CYBER THEME)
+           =========================================== */
+        :root {
+            /* Colors */
+            --bg-primary: #0a0f1c;
+            --bg-secondary: #111827;
+            --bg-card: rgba(0, 255, 204, 0.03);
+            --bg-card-border: rgba(0, 255, 204, 0.08);
+            --bg-card-magenta: rgba(255, 0, 170, 0.03);
+            --bg-card-magenta-border: rgba(255, 0, 170, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.65);
+            --text-muted: rgba(255, 255, 255, 0.25);
+            --accent-cyan: #00ffcc;
+            --accent-magenta: #ff00aa;
+            --accent-blue: #4488ff;
+            --glow-cyan: rgba(0, 255, 204, 0.15);
+            --glow-magenta: rgba(255, 0, 170, 0.1);
+            --glow-blue: rgba(68, 136, 255, 0.1);
+            --gradient-neon: linear-gradient(135deg, #00ffcc, #4488ff, #ff00aa);
+
+            /* Typography — enlarged for readability */
+            --font-display: 'Clash Display', sans-serif;
+            --font-body: 'Satoshi', sans-serif;
+            --title-size: clamp(2.5rem, 7vw, 5.5rem);
+            --h2-size: clamp(1.8rem, 4.5vw, 3.5rem);
+            --h3-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            --subtitle-size: clamp(1rem, 1.8vw, 1.35rem);
+            --body-size: clamp(0.9rem, 1.4vw, 1.15rem);
+            --small-size: clamp(0.75rem, 1.1vw, 0.95rem);
+            --code-size: clamp(0.7rem, 1vw, 0.9rem);
+
+            /* Spacing */
+            --slide-padding: clamp(1.5rem, 5vw, 5rem);
+            --content-gap: clamp(1rem, 2.5vw, 2.2rem);
+            --element-gap: clamp(0.3rem, 1vw, 0.8rem);
+
+            /* Animation */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.6s;
+        }
+
+        /* ===========================================
+           BASE STYLES
+           =========================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* ===========================================
+           VIEWPORT FITTING: MANDATORY BASE STYLES
+           =========================================== */
+        html, body { height: 100%; overflow-x: hidden; }
+        html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+        .slide {
+            width: 100vw; height: 100vh; height: 100dvh;
+            overflow: hidden; scroll-snap-align: start;
+            display: flex; flex-direction: column;
+            position: relative;
+        }
+
+        .slide-content {
+            flex: 1; display: flex; flex-direction: column;
+            justify-content: center; max-height: 100%;
+            overflow: hidden; padding: var(--slide-padding);
+        }
+
+        .card, .container, .content-box {
+            max-width: min(90vw, 1000px);
+            max-height: min(80vh, 700px);
+        }
+
+        img, .image-container {
+            max-width: 100%; max-height: min(50vh, 400px);
+            object-fit: contain;
+        }
+
+        /* Short viewports */
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 3vw, 2rem);
+                --content-gap: clamp(0.5rem, 1.5vw, 1.2rem);
+                --title-size: clamp(1.5rem, 5vw, 3rem);
+                --h2-size: clamp(1.2rem, 3.5vw, 2.2rem);
+                --body-size: clamp(0.8rem, 1.2vw, 1rem);
+                --small-size: clamp(0.7rem, 1vw, 0.85rem);
+            }
+        }
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+                --content-gap: clamp(0.35rem, 1vw, 0.85rem);
+                --title-size: clamp(1.3rem, 4.5vw, 2.5rem);
+                --body-size: clamp(0.75rem, 1.1vw, 0.9rem);
+                --small-size: clamp(0.65rem, 0.9vw, 0.8rem);
+            }
+            .nav-dots, .keyboard-hint, .decorative { display: none; }
+        }
+        @media (max-height: 500px) {
+            :root {
+                --slide-padding: clamp(0.4rem, 2vw, 1rem);
+                --title-size: clamp(1.1rem, 4vw, 2rem);
+                --h2-size: clamp(1rem, 3vw, 1.5rem);
+                --body-size: clamp(0.7rem, 1vw, 0.85rem);
+            }
+        }
+        @media (max-width: 600px) {
+            :root { --title-size: clamp(1.5rem, 8vw, 3rem); }
+            .split { grid-template-columns: 1fr !important; }
+            .preset-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            .four-grid { grid-template-columns: 1fr 1fr !important; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+
+        /* ===========================================
+           GLOBAL STYLES
+           =========================================== */
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+        }
+
+        .slide { background: var(--bg-primary); }
+
+        /* ===========================================
+           GRID BACKGROUND — subtle structural lines
+           =========================================== */
+        .grid-bg::after {
+            content: ''; position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(0,255,204,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,204,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none; z-index: 0;
+        }
+
+        /* ===========================================
+           GRADIENT MESH — animated radial layers
+           =========================================== */
+        .mesh::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 25% 75%, var(--glow-cyan) 0%, transparent 50%),
+                radial-gradient(ellipse at 75% 25%, var(--glow-magenta) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, var(--glow-blue) 0%, transparent 60%);
+            animation: meshPulse 8s ease-in-out infinite alternate;
+            pointer-events: none; z-index: 0;
+        }
+        @keyframes meshPulse {
+            from { opacity: 0.6; filter: hue-rotate(0deg); }
+            to { opacity: 1; filter: hue-rotate(12deg); }
+        }
+
+        /* ===========================================
+           REVEAL ANIMATIONS
+           =========================================== */
+        .reveal {
+            opacity: 0; transform: translateY(25px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+        .reveal-scale {
+            opacity: 0; transform: scale(0.92);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+        .reveal-left {
+            opacity: 0; transform: translateX(-30px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+        .reveal-right {
+            opacity: 0; transform: translateX(30px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal,
+        .slide.visible .reveal-scale,
+        .slide.visible .reveal-left,
+        .slide.visible .reveal-right {
+            opacity: 1; transform: translateY(0) translateX(0) scale(1);
+        }
+
+        /* Stagger children */
+        .stagger > :nth-child(1) { transition-delay: 0.05s; }
+        .stagger > :nth-child(2) { transition-delay: 0.12s; }
+        .stagger > :nth-child(3) { transition-delay: 0.19s; }
+        .stagger > :nth-child(4) { transition-delay: 0.26s; }
+        .stagger > :nth-child(5) { transition-delay: 0.33s; }
+        .stagger > :nth-child(6) { transition-delay: 0.4s; }
+        .stagger > :nth-child(7) { transition-delay: 0.47s; }
+        .stagger > :nth-child(8) { transition-delay: 0.54s; }
+
+        /* ===========================================
+           TYPOGRAPHY
+           =========================================== */
+        h1 {
+            font-family: var(--font-display);
+            font-size: var(--title-size);
+            font-weight: 700; line-height: 1;
+        }
+        h2 {
+            font-family: var(--font-display);
+            font-size: var(--h2-size);
+            font-weight: 600; line-height: 1.05;
+        }
+        h3 {
+            font-family: var(--font-display);
+            font-size: var(--h3-size);
+            font-weight: 600; line-height: 1.2;
+        }
+
+        .gradient-text {
+            background: var(--gradient-neon);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .eyebrow {
+            font-size: var(--small-size);
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+        }
+
+        .body-text {
+            font-size: var(--subtitle-size);
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .small-text {
+            font-size: var(--small-size);
+            color: var(--text-muted);
+        }
+
+        /* ===========================================
+           LAYOUT
+           =========================================== */
+        .centered {
+            display: flex; flex-direction: column;
+            align-items: center; text-align: center;
+        }
+
+        /* Consistent content container for centered slides */
+        .centered > * {
+            width: 100%;
+            max-width: min(90vw, 850px);
+        }
+        .centered > h1, .centered > h2, .centered > .eyebrow,
+        .centered > p, .centered > .small-text {
+            max-width: min(80vw, 700px);
+        }
+        .centered > .badge {
+            width: auto;
+            max-width: none;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(1.5rem, 4vw, 3.5rem);
+            align-items: center;
+        }
+
+        .gap-xs { gap: clamp(0.15rem, 0.4vh, 0.3rem); }
+        .gap-sm { gap: var(--element-gap); }
+        .gap-md { gap: var(--content-gap); }
+
+        /* ===========================================
+           CORNER ACCENTS
+           =========================================== */
+        .corner { position: absolute; width: clamp(24px, 3vw, 36px); height: clamp(24px, 3vw, 36px); z-index: 1; }
+        .corner--tl { top: clamp(0.8rem, 2vw, 1.5rem); left: clamp(0.8rem, 2vw, 1.5rem); border-top: 2px solid rgba(0,255,204,0.2); border-left: 2px solid rgba(0,255,204,0.2); }
+        .corner--br { bottom: clamp(0.8rem, 2vw, 1.5rem); right: clamp(0.8rem, 2vw, 1.5rem); border-bottom: 2px solid rgba(0,255,204,0.2); border-right: 2px solid rgba(0,255,204,0.2); }
+
+        /* ===========================================
+           CARDS
+           =========================================== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: clamp(8px, 1vw, 14px);
+            padding: clamp(0.8rem, 1.8vw, 1.5rem);
+        }
+        .card.magenta {
+            background: var(--bg-card-magenta);
+            border-color: var(--bg-card-magenta-border);
+        }
+        .card.glow-cyan { box-shadow: 0 0 25px rgba(0, 255, 204, 0.06); }
+        .card.glow-magenta { box-shadow: 0 0 25px rgba(255, 0, 170, 0.06); }
+        .card.glow-blue { box-shadow: 0 0 25px rgba(68, 136, 255, 0.06); }
+
+        .card-header {
+            font-family: var(--font-display);
+            font-size: var(--body-size);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: clamp(0.2rem, 0.4vh, 0.4rem);
+        }
+        .card-body {
+            font-size: clamp(0.8rem, 1.1vw, 1rem);
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* ===========================================
+           BADGES / PILLS
+           =========================================== */
+        .badge {
+            display: inline-flex; align-items: center; gap: 0.4em;
+            padding: 0.35em 1em;
+            border-radius: 100px;
+            font-size: var(--body-size);
+            font-weight: 600;
+        }
+        .badge.cyan { border: 1px solid rgba(0,255,204,0.3); color: var(--accent-cyan); box-shadow: 0 0 15px rgba(0,255,204,0.1); }
+        .badge.magenta { border: 1px solid rgba(255,0,170,0.3); color: var(--accent-magenta); box-shadow: 0 0 15px rgba(255,0,170,0.1); }
+        .badge.blue { border: 1px solid rgba(68,136,255,0.3); color: var(--accent-blue); box-shadow: 0 0 15px rgba(68,136,255,0.1); }
+        .badge.filled-cyan { background: rgba(0,255,204,0.12); border: 1px solid rgba(0,255,204,0.2); color: var(--accent-cyan); }
+        .badge.filled-magenta { background: rgba(255,0,170,0.12); border: 1px solid rgba(255,0,170,0.2); color: var(--accent-magenta); }
+
+        /* ===========================================
+           CODE BLOCKS
+           =========================================== */
+        .code-block {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(0, 255, 204, 0.08);
+            border-radius: clamp(8px, 1vw, 12px);
+            padding: clamp(0.8rem, 1.8vw, 1.4rem);
+            font-family: 'JetBrains Mono', 'SF Mono', monospace;
+            font-size: var(--code-size);
+            line-height: 1.7;
+            text-align: left;
+        }
+        .code-block .kw { color: var(--accent-magenta); }
+        .code-block .fn { color: var(--accent-cyan); }
+        .code-block .str { color: #a5d6a7; }
+        .code-block .cmt { color: rgba(255,255,255,0.2); }
+        .code-block .op { color: rgba(255,255,255,0.4); }
+        .code-block .num { color: #ffcc80; }
+
+        /* ===========================================
+           STYLED LISTS
+           =========================================== */
+        .styled-list {
+            list-style: none;
+            display: flex; flex-direction: column;
+            gap: clamp(0.25rem, 0.6vh, 0.5rem);
+        }
+        .styled-list li {
+            font-size: var(--body-size);
+            color: var(--text-secondary);
+            padding-left: 1.4em;
+            position: relative; line-height: 1.6;
+        }
+        .styled-list li::before {
+            content: ''; position: absolute; left: 0; top: 0.55em;
+            width: clamp(4px, 0.4vw, 5px); height: clamp(4px, 0.4vw, 5px);
+            border-radius: 50%; background: var(--accent-cyan);
+        }
+        .styled-list li strong { color: var(--text-primary); font-weight: 600; }
+
+        /* ===========================================
+           FLOW DIAGRAM
+           =========================================== */
+        .flow {
+            display: flex; align-items: center;
+            gap: clamp(0.2rem, 0.5vw, 0.4rem);
+            flex-wrap: wrap; justify-content: center;
+        }
+        .flow-node {
+            padding: clamp(0.35rem, 0.7vh, 0.55rem) clamp(0.7rem, 1.3vw, 1.1rem);
+            border-radius: 100px;
+            font-size: var(--small-size);
+            font-weight: 500; white-space: nowrap;
+        }
+        .flow-node.cyan { background: rgba(0,255,204,0.1); color: var(--accent-cyan); border: 1px solid rgba(0,255,204,0.15); }
+        .flow-node.magenta { background: rgba(255,0,170,0.1); color: var(--accent-magenta); border: 1px solid rgba(255,0,170,0.15); }
+        .flow-node.blue { background: rgba(68,136,255,0.1); color: var(--accent-blue); border: 1px solid rgba(68,136,255,0.15); }
+        .flow-arrow { font-size: var(--small-size); color: var(--text-muted); }
+
+        /* ===========================================
+           NUMBERED STEPS
+           =========================================== */
+        .step {
+            display: flex; gap: clamp(0.5rem, 1.2vw, 1rem);
+            align-items: flex-start;
+            text-align: left;
+        }
+        .step-num {
+            font-family: var(--font-display);
+            font-size: clamp(1rem, 2vw, 1.6rem);
+            font-weight: 700;
+            color: var(--accent-cyan);
+            flex-shrink: 0; line-height: 1; margin-top: 0.05em;
+        }
+        .step-content h3 {
+            font-size: var(--body-size); font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: clamp(0.15rem, 0.3vh, 0.3rem);
+        }
+        .step-content p {
+            font-size: clamp(0.8rem, 1.1vw, 1rem);
+            color: var(--text-secondary); line-height: 1.55;
+        }
+
+        /* ===========================================
+           PRESET SWATCHES
+           =========================================== */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(0.5rem, 1vw, 0.8rem);
+        }
+        .swatch {
+            aspect-ratio: 16 / 9;
+            border-radius: clamp(4px, 0.4vw, 6px);
+            display: flex; align-items: flex-end;
+            padding: clamp(0.2rem, 0.4vw, 0.4rem);
+            position: relative; overflow: hidden;
+        }
+        .swatch .name {
+            font-size: clamp(0.6rem, 0.8vw, 0.75rem);
+            font-weight: 600; letter-spacing: 0.03em;
+            position: relative; z-index: 1;
+        }
+
+        /* ===========================================
+           COMPARISON TABLE
+           =========================================== */
+        .table-row {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: clamp(0.4rem, 0.8vw, 0.7rem);
+            padding: clamp(0.4rem, 0.8vh, 0.7rem) 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: var(--body-size);
+        }
+        .table-row.header {
+            font-weight: 600; color: var(--text-primary);
+            border-bottom-color: rgba(0,255,204,0.1);
+        }
+        .check { color: var(--accent-cyan); }
+        .cross { color: rgba(255,255,255,0.12); }
+
+        /* ===========================================
+           PROGRESS BAR
+           =========================================== */
+        .progress-bar {
+            position: fixed; top: 0; left: 0; height: 3px;
+            background: var(--gradient-neon);
+            z-index: 9999;
+            transition: width 0.3s ease; width: 0%;
+        }
+
+        /* ===========================================
+           NAVIGATION DOTS
+           =========================================== */
+        .nav-dots {
+            position: fixed;
+            right: clamp(0.5rem, 1.5vw, 1rem);
+            top: 50%; transform: translateY(-50%);
+            display: flex; flex-direction: column;
+            gap: clamp(3px, 0.4vh, 6px);
+            z-index: 9998;
+        }
+        .nav-dot {
+            width: clamp(5px, 0.4vw, 7px); height: clamp(5px, 0.4vw, 7px);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .nav-dot.active { background: var(--accent-cyan); transform: scale(1.4); box-shadow: 0 0 8px rgba(0,255,204,0.4); }
+        .nav-dot:hover { background: rgba(255,255,255,0.35); }
+
+        /* ===========================================
+           SLIDE NUMBER
+           =========================================== */
+        .slide-num {
+            position: absolute;
+            bottom: clamp(0.5rem, 1.5vh, 1rem);
+            right: clamp(0.8rem, 2vw, 1.5rem);
+            font-family: var(--font-display);
+            font-size: var(--small-size);
+            color: var(--text-muted); z-index: 1;
+        }
+
+        /* ===========================================
+           PARTICLES (CSS-only floating dots)
+           =========================================== */
+        .particle {
+            position: absolute; border-radius: 50%;
+            pointer-events: none; z-index: 0;
+            animation: particleFloat 10s ease-in-out infinite;
+        }
+        @keyframes particleFloat {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(12px, -18px); }
+            50% { transform: translate(-8px, 8px); }
+            75% { transform: translate(15px, 12px); }
+        }
+
+        /* ===========================================
+           INLINE EDITING
+           =========================================== */
+        .edit-hotzone {
+            position: fixed; top: 0; left: 0;
+            width: 80px; height: 80px;
+            z-index: 10000; cursor: pointer;
+        }
+        .edit-toggle {
+            position: fixed;
+            top: clamp(0.4rem, 1vh, 0.8rem);
+            left: clamp(0.4rem, 1vw, 0.8rem);
+            background: rgba(0, 255, 204, 0.1);
+            border: 1px solid rgba(0, 255, 204, 0.25);
+            color: var(--accent-cyan);
+            font-family: var(--font-body);
+            font-size: var(--small-size);
+            font-weight: 600;
+            padding: 0.35em 0.7em;
+            border-radius: 6px; cursor: pointer;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 10001;
+        }
+        .edit-toggle.show, .edit-toggle.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .edit-toggle.active {
+            background: var(--accent-cyan); color: var(--bg-primary);
+        }
+        [contenteditable="true"] {
+            outline: 2px dashed rgba(0,255,204,0.35);
+            outline-offset: 3px; border-radius: 3px;
+        }
+        .edit-banner {
+            position: fixed;
+            bottom: clamp(0.4rem, 1vh, 0.8rem);
+            left: 50%; transform: translateX(-50%);
+            background: rgba(0, 255, 204, 0.85);
+            color: var(--bg-primary);
+            font-family: var(--font-body);
+            font-size: var(--small-size);
+            font-weight: 600;
+            padding: 0.35em 1em;
+            border-radius: 100px; z-index: 10001;
+            display: none;
+        }
+        .edit-banner.visible { display: block; }
+
+        /* Keyboard hints */
+        kbd {
+            display: inline-block;
+            background: rgba(0,255,204,0.08);
+            border: 1px solid rgba(0,255,204,0.15);
+            border-radius: 4px;
+            padding: 0.05em 0.35em;
+            font-family: var(--font-body);
+            font-size: 0.85em; color: var(--accent-cyan);
+        }
+
+        /* Four-column grid helper */
+        .four-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(0.5rem, 1vw, 0.8rem);
+        }
+
+        /* Three-column grid helper */
+        .three-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(0.5rem, 1vw, 0.8rem);
+        }
+        @media (max-width: 600px) {
+            .three-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Neon glow line */
+        .neon-line {
+            height: 2px;
+            background: var(--gradient-neon);
+            border-radius: 2px;
+            opacity: 0.6;
+        }
+
+        /* Feature icon */
+        .icon-circle {
+            width: clamp(36px, 4vw, 52px);
+            height: clamp(36px, 4vw, 52px);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: clamp(0.9rem, 1.3vw, 1.15rem);
+            flex-shrink: 0;
+            margin: 0 auto;
+        }
+        .icon-circle.cyan { background: rgba(0,255,204,0.1); color: var(--accent-cyan); border: 1px solid rgba(0,255,204,0.15); }
+        .icon-circle.magenta { background: rgba(255,0,170,0.1); color: var(--accent-magenta); border: 1px solid rgba(255,0,170,0.15); }
+        .icon-circle.blue { background: rgba(68,136,255,0.1); color: var(--accent-blue); border: 1px solid rgba(68,136,255,0.15); }
+
+        /* Phase timeline */
+        .timeline {
+            display: flex;
+            gap: clamp(0.15rem, 0.3vw, 0.25rem);
+            width: 100%;
+        }
+        .timeline-item {
+            flex: 1;
+            border-radius: clamp(4px, 0.5vw, 8px);
+            padding: clamp(0.4rem, 0.8vw, 0.7rem);
+            display: flex; flex-direction: column;
+            gap: clamp(0.1rem, 0.2vh, 0.2rem);
+        }
+        .timeline-item .t-label {
+            font-size: clamp(0.6rem, 0.85vw, 0.8rem);
+            font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .timeline-item .t-desc {
+            font-size: clamp(0.55rem, 0.75vw, 0.7rem);
+            opacity: 0.7; line-height: 1.4;
+        }
+        .timeline-item.t-cyan { background: rgba(0,255,204,0.06); color: var(--accent-cyan); }
+        .timeline-item.t-magenta { background: rgba(255,0,170,0.06); color: var(--accent-magenta); }
+        .timeline-item.t-blue { background: rgba(68,136,255,0.06); color: var(--accent-blue); }
+        .timeline-item.t-dim { background: rgba(255,255,255,0.02); color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)">Edit</button>
+<div class="edit-banner" id="editBanner">Editing &middot; Ctrl+S to save &middot; Press E to exit</div>
+
+<!-- =============================================
+     SLIDE 1 — TITLE
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Title">
+    <div class="corner corner--tl"></div>
+    <div class="corner corner--br"></div>
+    <div class="particle" style="width:4px;height:4px;background:rgba(0,255,204,0.25);top:18%;left:12%;animation-delay:0s;"></div>
+    <div class="particle" style="width:3px;height:3px;background:rgba(255,0,170,0.2);top:55%;right:18%;animation-delay:3s;"></div>
+    <div class="particle" style="width:5px;height:5px;background:rgba(68,136,255,0.2);bottom:25%;left:22%;animation-delay:6s;"></div>
+    <div class="slide-content centered">
+        <div class="badge cyan reveal">Claude Code Skill &middot; Complete Tutorial</div>
+        <div style="height: var(--content-gap);"></div>
+        <h1 class="reveal" style="font-size: clamp(2.5rem, 7.5vw, 6rem);"><span class="gradient-text">Frontend</span> Slides</h1>
+        <div style="height: clamp(0.3rem, 0.8vh, 0.6rem);"></div>
+        <p class="body-text reveal">Create stunning, zero-dependency HTML presentations through visual style discovery. No design skills required.</p>
+        <div style="height: var(--content-gap);"></div>
+        <div class="reveal" style="display:flex; gap: clamp(1.5rem, 4vw, 3rem); justify-content:center;">
+            <div style="text-align:center;">
+                <div style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;color:var(--accent-cyan);">12</div>
+                <div class="small-text" style="letter-spacing:0.12em;text-transform:uppercase;">Presets</div>
+            </div>
+            <div style="text-align:center;">
+                <div style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;color:var(--accent-magenta);">0</div>
+                <div class="small-text" style="letter-spacing:0.12em;text-transform:uppercase;">Dependencies</div>
+            </div>
+            <div style="text-align:center;">
+                <div style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;color:var(--accent-blue);">1</div>
+                <div class="small-text" style="letter-spacing:0.12em;text-transform:uppercase;">HTML File</div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">1 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 2 — WHAT IS IT?
+     ============================================= -->
+<section class="slide grid-bg" aria-label="What is Frontend Slides">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Overview</div>
+        <h2 class="reveal">What is Frontend Slides?</h2>
+        <p class="body-text reveal">A Claude Code skill that generates beautiful, animation-rich HTML presentations. You describe your content; Claude handles the design, code, and interactivity.</p>
+        <div style="height: clamp(0.3rem, 0.5vh, 0.4rem);"></div>
+        <div class="three-grid reveal">
+            <div class="card glow-cyan">
+                <div class="icon-circle cyan" style="margin-bottom:0.4rem;">&#9997;</div>
+                <div class="card-header">Show, Don't Tell</div>
+                <div class="card-body">See visual previews instead of picking from abstract options</div>
+            </div>
+            <div class="card glow-magenta">
+                <div class="icon-circle magenta" style="margin-bottom:0.4rem;">&#9883;</div>
+                <div class="card-header">Single HTML File</div>
+                <div class="card-body">Everything inline — no npm, no build tools, no frameworks</div>
+            </div>
+            <div class="card glow-blue">
+                <div class="icon-circle blue" style="margin-bottom:0.4rem;">&#10024;</div>
+                <div class="card-header">Anti-AI-Slop</div>
+                <div class="card-body">Curated presets that feel custom-crafted, not generic</div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">2 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 3 — WHO IS THIS FOR?
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Who is this for">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Audience</div>
+        <h2 class="reveal">Who Is This For?</h2>
+        <div style="height: clamp(0.2rem, 0.3vh, 0.3rem);"></div>
+        <div class="four-grid reveal">
+            <div class="card glow-cyan" style="text-align:center;">
+                <div style="font-size:clamp(1.2rem,1.8vw,1.5rem);margin-bottom:0.3em;">&#128187;</div>
+                <div class="card-header">Developers</div>
+                <div class="card-body">Who need slides but don't want PowerPoint</div>
+            </div>
+            <div class="card glow-magenta" style="text-align:center;">
+                <div style="font-size:clamp(1.2rem,1.8vw,1.5rem);margin-bottom:0.3em;">&#127912;</div>
+                <div class="card-header">Non-Designers</div>
+                <div class="card-body">Who want beautiful results without CSS knowledge</div>
+            </div>
+            <div class="card glow-blue" style="text-align:center;">
+                <div style="font-size:clamp(1.2rem,1.8vw,1.5rem);margin-bottom:0.3em;">&#127891;</div>
+                <div class="card-header">Teachers</div>
+                <div class="card-body">Creating tutorials, workshops, or course materials</div>
+            </div>
+            <div class="card" style="text-align:center;border-color:rgba(255,255,255,0.06);">
+                <div style="font-size:clamp(1.2rem,1.8vw,1.5rem);margin-bottom:0.3em;">&#128640;</div>
+                <div class="card-header">Founders</div>
+                <div class="card-body">Building pitch decks that stand out from templates</div>
+            </div>
+        </div>
+        <p class="small-text reveal" style="margin-top:clamp(0.3rem,0.5vh,0.5rem);font-style:italic;">If you can describe what you want in words, Frontend Slides can build it.</p>
+    </div>
+    <div class="slide-num">3 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 4 — THE PROBLEM
+     ============================================= -->
+<section class="slide grid-bg" aria-label="The problem">
+    <div class="slide-content">
+        <div class="split">
+            <div>
+                <div class="eyebrow reveal">The Problem</div>
+                <div style="height:clamp(0.4rem,0.8vh,0.6rem);"></div>
+                <h2 class="reveal">Design choices are <span style="color:var(--accent-magenta);">hard to articulate</span></h2>
+                <div style="height:clamp(0.4rem,0.8vh,0.6rem);"></div>
+                <p class="body-text reveal">Most people can't describe what they want visually. "I want something professional" means different things to everyone.</p>
+            </div>
+            <div class="stagger" style="display:flex;flex-direction:column;gap:clamp(0.3rem,0.6vh,0.5rem);">
+                <div class="card magenta reveal">
+                    <div class="card-header" style="color:var(--accent-magenta);">&#10005; Traditional Approach</div>
+                    <div class="card-body">"What font? What colors? Dark or light? What animation style? What layout?" — overwhelms non-designers</div>
+                </div>
+                <div class="card glow-cyan reveal">
+                    <div class="card-header" style="color:var(--accent-cyan);">&#10003; Frontend Slides</div>
+                    <div class="card-body">"Here are 3 visual previews. Which one do you like?" — instant clarity, no design vocabulary needed</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">4 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 5 — PREREQUISITES
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Prerequisites">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Before You Start</div>
+        <h2 class="reveal">Prerequisites</h2>
+        <div class="reveal" style="display:flex;flex-direction:column;gap:clamp(0.4rem,0.8vh,0.6rem);max-width:min(70vw,550px);">
+            <div class="step">
+                <div class="step-num">01</div>
+                <div class="step-content">
+                    <h3>Claude Code CLI</h3>
+                    <p>Anthropic's command-line tool. Install from <span style="color:var(--accent-cyan);">claude.ai/code</span> and authenticate.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <div class="step-content">
+                    <h3>Install the Skill</h3>
+                    <p>Clone or copy files into your Claude skills directory.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <div class="step-content">
+                    <h3>Python + python-pptx <span class="badge filled-cyan" style="font-size:0.7em;">Optional</span></h3>
+                    <p>Only needed if you want to convert PowerPoint files to HTML.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">5 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 6 — INSTALLATION
+     ============================================= -->
+<section class="slide grid-bg" aria-label="Installation">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Setup</div>
+        <h2 class="reveal">Installation</h2>
+        <div class="code-block reveal" >
+            <span class="cmt"># Clone the skill into Claude's directory</span><br>
+            <span class="fn">git clone</span> https://github.com/zarazhangrui/frontend-slides \<br>
+            &nbsp;&nbsp;~/.claude/skills/frontend-slides<br><br>
+            <span class="cmt"># Optional: for PowerPoint conversion</span><br>
+            <span class="fn">pip install</span> python-pptx
+        </div>
+        <div style="height:clamp(0.3rem,0.5vh,0.4rem);"></div>
+        <p class="body-text reveal">That's it. Once the files are in place, Claude Code automatically detects the skill.</p>
+        <div style="height:clamp(0.3rem,0.5vh,0.4rem);"></div>
+        <div class="reveal" >
+            <div class="card" style="border-color:rgba(0,255,204,0.1);">
+                <div class="card-header" style="color:var(--accent-cyan);">Files installed:</div>
+                <div class="card-body" style="font-family:'JetBrains Mono',monospace;font-size:var(--code-size);line-height:1.8;">
+                    SKILL.md &middot; STYLE_PRESETS.md &middot; viewport-base.css<br>
+                    html-template.md &middot; animation-patterns.md &middot; scripts/extract-pptx.py
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">6 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 7 — HOW TO INVOKE
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Invoking the skill">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Getting Started</div>
+        <h2 class="reveal">Invoke the Skill</h2>
+        <p class="body-text reveal">Open Claude Code and type the slash command to begin:</p>
+        <div class="code-block reveal" style="text-align:center;font-size:clamp(1rem,2vw,1.5rem);padding:clamp(0.8rem,2vh,1.5rem);">
+            <span class="fn">/frontend-slides</span>
+        </div>
+        <div style="height:clamp(0.3rem,0.5vh,0.4rem);"></div>
+        <p class="body-text reveal">Claude detects your mode and guides you through the entire process step by step.</p>
+        <div class="flow reveal">
+            <div class="flow-node cyan">New Presentation</div>
+            <div class="flow-node magenta">Convert PPT</div>
+            <div class="flow-node blue">Enhance Existing</div>
+        </div>
+    </div>
+    <div class="slide-num">7 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 8 — WORKFLOW OVERVIEW
+     ============================================= -->
+<section class="slide grid-bg" aria-label="Workflow overview">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">End-to-End</div>
+        <h2 class="reveal">The Workflow</h2>
+        <div class="timeline reveal" >
+            <div class="timeline-item t-dim">
+                <div class="t-label">Phase 0</div>
+                <div class="t-desc">Detect mode</div>
+            </div>
+            <div class="timeline-item t-cyan">
+                <div class="t-label">Phase 1</div>
+                <div class="t-desc">Content discovery</div>
+            </div>
+            <div class="timeline-item t-magenta">
+                <div class="t-label">Phase 2</div>
+                <div class="t-desc">Style discovery</div>
+            </div>
+            <div class="timeline-item t-blue">
+                <div class="t-label">Phase 3</div>
+                <div class="t-desc">Generate</div>
+            </div>
+            <div class="timeline-item t-dim">
+                <div class="t-label">Phase 4</div>
+                <div class="t-desc">PPT convert</div>
+            </div>
+            <div class="timeline-item t-cyan">
+                <div class="t-label">Phase 5</div>
+                <div class="t-desc">Deliver</div>
+            </div>
+        </div>
+        <div style="height:clamp(0.3rem,0.5vh,0.4rem);"></div>
+        <div class="flow reveal">
+            <div class="flow-node cyan">Questions</div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-node magenta">3 Previews</div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-node blue">Pick Style</div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-node cyan">Full Deck</div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-node magenta">Open in Browser</div>
+        </div>
+        <p class="small-text reveal" style="font-style:italic;margin-top:clamp(0.2rem,0.4vh,0.3rem);">Typical new presentation takes one conversation, 5-10 minutes</p>
+    </div>
+    <div class="slide-num">8 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 9 — PHASE 1: CONTENT DISCOVERY
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Phase 1 Content Discovery">
+    <div class="slide-content">
+        <div class="split">
+            <div>
+                <div class="badge filled-cyan reveal">Phase 1</div>
+                <div style="height:clamp(0.3rem,0.6vh,0.5rem);"></div>
+                <h2 class="reveal">Content Discovery</h2>
+                <div style="height:clamp(0.3rem,0.6vh,0.5rem);"></div>
+                <p class="body-text reveal">Claude asks four questions in a single prompt to understand your needs. Answer all at once — no back and forth.</p>
+            </div>
+            <div class="stagger" style="display:flex;flex-direction:column;gap:clamp(0.25rem,0.5vh,0.4rem);">
+                <div class="card reveal">
+                    <div class="card-header" style="color:var(--accent-cyan);">&#9312; Purpose</div>
+                    <div class="card-body">Pitch deck, tutorial, conference talk, or internal?</div>
+                </div>
+                <div class="card reveal">
+                    <div class="card-header" style="color:var(--accent-cyan);">&#9313; Length</div>
+                    <div class="card-body">Short (5-10), Medium (10-20), or Long (20+)?</div>
+                </div>
+                <div class="card reveal">
+                    <div class="card-header" style="color:var(--accent-cyan);">&#9314; Content</div>
+                    <div class="card-body">All ready, rough notes, or just a topic?</div>
+                </div>
+                <div class="card reveal">
+                    <div class="card-header" style="color:var(--accent-cyan);">&#9315; Editing</div>
+                    <div class="card-body">Want to edit text in-browser? (Recommended: Yes)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">9 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 10 — IMAGE HANDLING
+     ============================================= -->
+<section class="slide grid-bg" aria-label="Image handling">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Phase 1 continued</div>
+        <h2 class="reveal">Image Handling</h2>
+        <p class="body-text reveal">Images are optional. If you have them, Claude evaluates each one and co-designs the slide structure around your best assets.</p>
+        <div class="three-grid reveal" >
+            <div class="card glow-cyan">
+                <div class="card-header" style="color:var(--accent-cyan);">No Images</div>
+                <div class="card-body">CSS-generated visuals (gradients, shapes, patterns) provide all the visual interest. Fully supported first-class path.</div>
+            </div>
+            <div class="card glow-magenta">
+                <div class="card-header" style="color:var(--accent-magenta);">With Images</div>
+                <div class="card-body">Claude scans, views, evaluates each image. Usable ones inform the slide outline. Logos get embedded in previews.</div>
+            </div>
+            <div class="card glow-blue">
+                <div class="card-header" style="color:var(--accent-blue);">Processing</div>
+                <div class="card-body">Large images auto-resized. Logos optionally circle-cropped. Originals never overwritten.</div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">10 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 11 — PHASE 2: STYLE DISCOVERY
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Phase 2 Style Discovery">
+    <div class="slide-content centered gap-md">
+        <div class="badge filled-magenta reveal">Phase 2</div>
+        <h2 class="reveal">Style Discovery</h2>
+        <p class="body-text reveal">The core innovation. Pick up to 2 moods, and Claude generates 3 distinct HTML preview files you can see in your browser.</p>
+        <div class="four-grid reveal">
+            <div class="card" style="text-align:center;">
+                <div style="font-size:clamp(1.2rem,1.8vw,1.5rem);margin-bottom:0.3em;">&#128170;</div>
+                <div class="card-header">Impressed</div>
+                <div class="card-body">Professional, trustworthy, confident</div>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div style="font-size:clamp(1.2rem,1.8vw,1.5rem);margin-bottom:0.3em;">&#9889;</div>
+                <div class="card-header">Excited</div>
+                <div class="card-body">Innovative, bold, energetic</div>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div style="font-size:clamp(1.2rem,1.8vw,1.5rem);margin-bottom:0.3em;">&#128161;</div>
+                <div class="card-header">Calm</div>
+                <div class="card-body">Clear, thoughtful, focused</div>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div style="font-size:clamp(1.2rem,1.8vw,1.5rem);margin-bottom:0.3em;">&#10024;</div>
+                <div class="card-header">Inspired</div>
+                <div class="card-body">Emotional, memorable, moving</div>
+            </div>
+        </div>
+        <p class="small-text reveal" style="font-style:italic;">Or skip mood selection — pick directly from the 12 preset list if you know what you want</p>
+    </div>
+    <div class="slide-num">11 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 12 — PREVIEW PROCESS
+     ============================================= -->
+<section class="slide grid-bg" aria-label="Preview process">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">How Previews Work</div>
+        <h2 class="reveal">3 Styles, Your Pick</h2>
+        <p class="body-text reveal">Claude generates 3 self-contained HTML files, each showing one animated title slide in a different aesthetic. They auto-open in your browser.</p>
+        <div class="three-grid reveal" >
+            <div class="card glow-cyan" style="text-align:center;padding:clamp(0.8rem,1.5vw,1.2rem);">
+                <div style="font-family:var(--font-display);font-weight:700;font-size:var(--h3-size);color:var(--accent-cyan);margin-bottom:0.3em;">A</div>
+                <div class="card-body">Preview with first matching preset</div>
+            </div>
+            <div class="card glow-magenta" style="text-align:center;padding:clamp(0.8rem,1.5vw,1.2rem);">
+                <div style="font-family:var(--font-display);font-weight:700;font-size:var(--h3-size);color:var(--accent-magenta);margin-bottom:0.3em;">B</div>
+                <div class="card-body">Preview with contrasting style</div>
+            </div>
+            <div class="card glow-blue" style="text-align:center;padding:clamp(0.8rem,1.5vw,1.2rem);">
+                <div style="font-family:var(--font-display);font-weight:700;font-size:var(--h3-size);color:var(--accent-blue);margin-bottom:0.3em;">C</div>
+                <div class="card-body">Preview with a wild card option</div>
+            </div>
+        </div>
+        <div style="height:clamp(0.2rem,0.3vh,0.3rem);"></div>
+        <div class="flow reveal">
+            <div class="flow-node cyan">Pick one</div>
+            <div class="flow-arrow">or</div>
+            <div class="flow-node magenta">Mix elements</div>
+            <div class="flow-arrow">or</div>
+            <div class="flow-node blue">Ask for more</div>
+        </div>
+    </div>
+    <div class="slide-num">12 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 13 — DARK PRESETS
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Dark presets">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Preset Collection</div>
+        <h2 class="reveal">Dark Themes</h2>
+        <div class="preset-grid reveal" >
+            <div class="card glow-cyan" style="text-align:center;">
+                <div class="swatch" style="background:linear-gradient(135deg,#1a1a1a,#2d2d2d);border:1px solid #FF5722;margin-bottom:0.3rem;">
+                    <span class="name" style="color:#FF5722;">Bold Signal</span>
+                </div>
+                <div class="card-body">Archivo Black + Space Grotesk<br><span style="color:var(--text-muted);">Confident, high-impact</span></div>
+            </div>
+            <div class="card glow-cyan" style="text-align:center;">
+                <div class="swatch" style="background:linear-gradient(135deg,#0a0a0a,#1a1a3a);border:1px solid #4361ee;margin-bottom:0.3rem;">
+                    <span class="name" style="color:#4361ee;">Electric Studio</span>
+                </div>
+                <div class="card-body">Manrope<br><span style="color:var(--text-muted);">Bold, clean, professional</span></div>
+            </div>
+            <div class="card glow-cyan" style="text-align:center;">
+                <div class="swatch" style="background:linear-gradient(135deg,#0066ff,#1a1a2e);border:1px solid #d4ff00;margin-bottom:0.3rem;">
+                    <span class="name" style="color:#d4ff00;">Creative Voltage</span>
+                </div>
+                <div class="card-body">Syne + Space Mono<br><span style="color:var(--text-muted);">Energetic, retro-modern</span></div>
+            </div>
+            <div class="card glow-cyan" style="text-align:center;">
+                <div class="swatch" style="background:#0f0f0f;border:1px solid #d4a574;margin-bottom:0.3rem;">
+                    <span class="name" style="color:#d4a574;">Dark Botanical</span>
+                </div>
+                <div class="card-body">Cormorant + IBM Plex<br><span style="color:var(--text-muted);">Elegant, sophisticated</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">13 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 14 — LIGHT PRESETS
+     ============================================= -->
+<section class="slide grid-bg" aria-label="Light presets">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Preset Collection</div>
+        <h2 class="reveal">Light Themes</h2>
+        <div class="preset-grid reveal" >
+            <div class="card" style="text-align:center;border-color:rgba(255,255,255,0.06);">
+                <div class="swatch" style="background:#f8f6f1;border:1px solid #c7b8ea;margin-bottom:0.3rem;">
+                    <span class="name" style="color:#1a1a1a;">Notebook Tabs</span>
+                </div>
+                <div class="card-body">Bodoni Moda + DM Sans<br><span style="color:var(--text-muted);">Editorial, organized</span></div>
+            </div>
+            <div class="card" style="text-align:center;border-color:rgba(255,255,255,0.06);">
+                <div class="swatch" style="background:#c8d9e6;border:1px solid #f0b4d4;margin-bottom:0.3rem;">
+                    <span class="name" style="color:#1a1a1a;">Pastel Geometry</span>
+                </div>
+                <div class="card-body">Plus Jakarta Sans<br><span style="color:var(--text-muted);">Friendly, approachable</span></div>
+            </div>
+            <div class="card" style="text-align:center;border-color:rgba(255,255,255,0.06);">
+                <div class="swatch" style="background:linear-gradient(90deg,#f5e6dc 50%,#e4dff0 50%);border:1px solid #c8f0d8;margin-bottom:0.3rem;">
+                    <span class="name" style="color:#1a1a1a;">Split Pastel</span>
+                </div>
+                <div class="card-body">Outfit<br><span style="color:var(--text-muted);">Playful, creative</span></div>
+            </div>
+            <div class="card" style="text-align:center;border-color:rgba(255,255,255,0.06);">
+                <div class="swatch" style="background:#f5f3ee;border:1px solid #e8d4c0;margin-bottom:0.3rem;">
+                    <span class="name" style="color:#1a1a1a;">Vintage Editorial</span>
+                </div>
+                <div class="card-body">Fraunces + Work Sans<br><span style="color:var(--text-muted);">Witty, personality-driven</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">14 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 15 — SPECIALTY PRESETS
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Specialty presets">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Preset Collection</div>
+        <h2 class="reveal">Specialty Themes</h2>
+        <div class="preset-grid reveal" >
+            <div class="card glow-cyan" style="text-align:center;">
+                <div class="swatch" style="background:#0a0f1c;border:1px solid #00ffcc;margin-bottom:0.3rem;">
+                    <span class="name" style="color:#00ffcc;">Neon Cyber</span>
+                </div>
+                <div class="card-body">Clash Display + Satoshi<br><span style="color:var(--accent-cyan);">&#11088; This presentation!</span></div>
+            </div>
+            <div class="card" style="text-align:center;border-color:rgba(255,255,255,0.06);">
+                <div class="swatch" style="background:#0d1117;border:1px solid #39d353;margin-bottom:0.3rem;">
+                    <span class="name" style="color:#39d353;">Terminal Green</span>
+                </div>
+                <div class="card-body">JetBrains Mono<br><span style="color:var(--text-muted);">Hacker aesthetic</span></div>
+            </div>
+            <div class="card" style="text-align:center;border-color:rgba(255,255,255,0.06);">
+                <div class="swatch" style="background:#ffffff;border:1px solid #ff3300;margin-bottom:0.3rem;">
+                    <span class="name" style="color:#ff3300;">Swiss Modern</span>
+                </div>
+                <div class="card-body">Archivo + Nunito<br><span style="color:var(--text-muted);">Bauhaus-inspired</span></div>
+            </div>
+            <div class="card" style="text-align:center;border-color:rgba(255,255,255,0.06);">
+                <div class="swatch" style="background:#faf9f7;border:1px solid #c41e3a;margin-bottom:0.3rem;">
+                    <span class="name" style="color:#c41e3a;">Paper & Ink</span>
+                </div>
+                <div class="card-body">Cormorant Garamond<br><span style="color:var(--text-muted);">Editorial, literary</span></div>
+            </div>
+        </div>
+        <p class="small-text reveal" style="font-style:italic;">4 dark + 4 light + 4 specialty = 12 curated presets, each with unique signature elements</p>
+    </div>
+    <div class="slide-num">15 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 16 — PHASE 3: GENERATION
+     ============================================= -->
+<section class="slide grid-bg" aria-label="Phase 3 Generation">
+    <div class="slide-content">
+        <div class="split">
+            <div>
+                <div class="badge filled-cyan reveal">Phase 3</div>
+                <div style="height:clamp(0.3rem,0.6vh,0.5rem);"></div>
+                <h2 class="reveal">Generation</h2>
+                <div style="height:clamp(0.3rem,0.6vh,0.5rem);"></div>
+                <p class="body-text reveal">Claude generates a complete, self-contained HTML file with everything inline.</p>
+                <div style="height:clamp(0.3rem,0.5vh,0.4rem);"></div>
+                <ul class="styled-list reveal">
+                    <li><strong>Responsive</strong> — scales from mobile to 4K</li>
+                    <li><strong>Animated</strong> — scroll-triggered reveals</li>
+                    <li><strong>Accessible</strong> — semantic HTML, keyboard nav, ARIA</li>
+                    <li><strong>Commented</strong> — every section explained inline</li>
+                    <li><strong>Customizable</strong> — CSS variables for easy theming</li>
+                </ul>
+            </div>
+            <div class="reveal">
+                <div class="code-block">
+                    <span class="cmt">&lt;!-- Single file, everything inline --&gt;</span><br>
+                    <span class="kw">&lt;html&gt;</span><br>
+                    &nbsp;&nbsp;<span class="kw">&lt;head&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt">&lt;!-- Google/Fontshare fonts --&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">&lt;style&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt">/* :root CSS variables */</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt">/* viewport-base.css */</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt">/* animations */</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt">/* theme-specific styles */</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">&lt;/style&gt;</span><br>
+                    &nbsp;&nbsp;<span class="kw">&lt;body&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt">&lt;!-- slide sections --&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">&lt;script&gt;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt">// SlidePresentation class</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt">// InlineEditor (if opted in)</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">&lt;/script&gt;</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">16 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 17 — VIEWPORT FITTING
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Viewport fitting">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal" style="color:var(--accent-magenta);">Non-Negotiable Rule</div>
+        <h2 class="reveal">Viewport Fitting</h2>
+        <p class="body-text reveal"><strong style="color:var(--text-primary);">Every slide = exactly 100vh.</strong> No scrolling within slides, ever. Content overflows? Split into multiple slides.</p>
+        <div class="reveal" >
+            <div class="table-row header">
+                <span>Slide Type</span>
+                <span>Max Content</span>
+                <span>Overflow Fix</span>
+            </div>
+            <div class="table-row">
+                <span style="color:var(--text-secondary);">Title</span>
+                <span style="color:var(--text-primary);">1 heading + 1 subtitle</span>
+                <span style="color:var(--accent-cyan);">Reduce text</span>
+            </div>
+            <div class="table-row">
+                <span style="color:var(--text-secondary);">Content</span>
+                <span style="color:var(--text-primary);">1 heading + 4-6 bullets</span>
+                <span style="color:var(--accent-cyan);">Split slides</span>
+            </div>
+            <div class="table-row">
+                <span style="color:var(--text-secondary);">Feature grid</span>
+                <span style="color:var(--text-primary);">1 heading + 6 cards max</span>
+                <span style="color:var(--accent-cyan);">Split slides</span>
+            </div>
+            <div class="table-row">
+                <span style="color:var(--text-secondary);">Code</span>
+                <span style="color:var(--text-primary);">1 heading + 8-10 lines</span>
+                <span style="color:var(--accent-cyan);">Abbreviate</span>
+            </div>
+            <div class="table-row">
+                <span style="color:var(--text-secondary);">Quote</span>
+                <span style="color:var(--text-primary);">1 quote (3 lines) + name</span>
+                <span style="color:var(--accent-cyan);">Shorten quote</span>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">17 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 18 — CLAMP() AND RESPONSIVE
+     ============================================= -->
+<section class="slide grid-bg" aria-label="Responsive sizing">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">How It Stays Responsive</div>
+        <h2 class="reveal">clamp() Everywhere</h2>
+        <p class="body-text reveal">All font sizes, spacing, and dimensions use CSS <code style="color:var(--accent-cyan);font-size:inherit;">clamp(min, preferred, max)</code> — never fixed px or rem values.</p>
+        <div class="code-block reveal" >
+            <span class="cmt">/* Typography scales from mobile to 4K */</span><br>
+            <span class="kw">--title-size</span><span class="op">:</span> <span class="fn">clamp</span>(<span class="num">2rem</span>, <span class="num">6vw</span>, <span class="num">5rem</span>);<br>
+            <span class="kw">--body-size</span><span class="op">:</span> <span class="fn">clamp</span>(<span class="num">0.75rem</span>, <span class="num">1.2vw</span>, <span class="num">1rem</span>);<br><br>
+            <span class="cmt">/* Spacing adapts too */</span><br>
+            <span class="kw">--slide-padding</span><span class="op">:</span> <span class="fn">clamp</span>(<span class="num">1.5rem</span>, <span class="num">5vw</span>, <span class="num">5rem</span>);<br><br>
+            <span class="cmt">/* Plus breakpoints at 700px, 600px, 500px height */</span>
+        </div>
+        <p class="small-text reveal">The mandatory <code style="color:var(--accent-cyan);font-size:inherit;">viewport-base.css</code> is copied into every presentation automatically. It handles all responsive behavior.</p>
+    </div>
+    <div class="slide-num">18 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 19 — PPT CONVERSION
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="PPT Conversion">
+    <div class="slide-content centered gap-md">
+        <div class="badge filled-magenta reveal">Phase 4</div>
+        <h2 class="reveal">PowerPoint Conversion</h2>
+        <p class="body-text reveal">Have an existing .pptx? Claude extracts everything and rebuilds it in your chosen web style.</p>
+        <div class="flow reveal">
+            <div class="flow-node magenta">.pptx file</div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-node cyan">Python extract</div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-node blue">Confirm content</div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-node magenta">Pick style</div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-node cyan">HTML output</div>
+        </div>
+        <div style="height:clamp(0.3rem,0.5vh,0.4rem);"></div>
+        <div class="three-grid reveal" >
+            <div class="card" style="text-align:center;">
+                <div class="card-header" style="color:var(--accent-cyan);">Text</div>
+                <div class="card-body">All slide titles and body text preserved in order</div>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div class="card-header" style="color:var(--accent-magenta);">Images</div>
+                <div class="card-body">Extracted to assets/ folder and embedded in HTML</div>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div class="card-header" style="color:var(--accent-blue);">Notes</div>
+                <div class="card-body">Speaker notes preserved as HTML comments</div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">19 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 20 — PHASE 5: DELIVERY
+     ============================================= -->
+<section class="slide grid-bg" aria-label="Delivery">
+    <div class="slide-content centered gap-md">
+        <div class="badge filled-cyan reveal">Phase 5</div>
+        <h2 class="reveal">Delivery</h2>
+        <p class="body-text reveal">Claude cleans up temporary files, opens the presentation in your browser, and tells you how to customize it.</p>
+        <div class="reveal" style="display:flex;flex-direction:column;gap:clamp(0.3rem,0.6vh,0.5rem);max-width:min(70vw,550px);">
+            <div class="step">
+                <div class="step-num" style="color:var(--accent-cyan);">&#10003;</div>
+                <div class="step-content">
+                    <h3>Preview cleanup</h3>
+                    <p>Temporary style preview files deleted automatically</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num" style="color:var(--accent-cyan);">&#10003;</div>
+                <div class="step-content">
+                    <h3>Auto-open in browser</h3>
+                    <p>Presentation launches immediately for review</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num" style="color:var(--accent-cyan);">&#10003;</div>
+                <div class="step-content">
+                    <h3>Customization guide</h3>
+                    <p>How to change colors, fonts, and animations via CSS variables</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">20 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 21 — INLINE EDITING
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Inline editing">
+    <div class="slide-content">
+        <div class="split">
+            <div>
+                <div class="eyebrow reveal">Opt-In Feature</div>
+                <div style="height:clamp(0.3rem,0.6vh,0.5rem);"></div>
+                <h2 class="reveal">Inline Editing</h2>
+                <div style="height:clamp(0.3rem,0.6vh,0.5rem);"></div>
+                <p class="body-text reveal">Edit any text directly in the browser after generation. Changes auto-save to localStorage.</p>
+                <div style="height:clamp(0.3rem,0.5vh,0.4rem);"></div>
+                <ul class="styled-list reveal">
+                    <li>Hover top-left corner or press <kbd>E</kbd> to toggle</li>
+                    <li>Click any text element to edit it</li>
+                    <li>Press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save</li>
+                    <li>Changes persist across browser sessions</li>
+                    <li>Press <kbd>E</kbd> again to exit edit mode</li>
+                </ul>
+            </div>
+            <div class="stagger" style="display:flex;flex-direction:column;gap:clamp(0.3rem,0.5vh,0.4rem);">
+                <div class="card glow-cyan reveal" style="position:relative;">
+                    <div style="position:absolute;top:clamp(0.3rem,0.5vh,0.4rem);left:clamp(0.3rem,0.5vw,0.4rem);background:var(--accent-cyan);color:var(--bg-primary);font-size:clamp(0.45rem,0.6vw,0.55rem);font-weight:700;padding:0.15em 0.5em;border-radius:3px;">EDIT MODE ON</div>
+                    <div style="padding-top:clamp(1rem,1.8vh,1.3rem);">
+                        <div class="card-header" style="outline:2px dashed rgba(0,255,204,0.35);outline-offset:2px;border-radius:2px;padding:0.2em;">Editable heading</div>
+                        <div class="card-body" style="outline:2px dashed rgba(0,255,204,0.35);outline-offset:2px;border-radius:2px;padding:0.2em;margin-top:0.3rem;">Click any text to edit it in place...</div>
+                    </div>
+                </div>
+                <div class="card reveal" style="text-align:center;">
+                    <div class="card-body" style="color:var(--accent-cyan);">Auto-saved to localStorage on every change</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">21 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 22 — NAVIGATION CONTROLS
+     ============================================= -->
+<section class="slide grid-bg" aria-label="Navigation">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Built-In Controls</div>
+        <h2 class="reveal">Navigation</h2>
+        <p class="body-text reveal">Every generated presentation includes multiple ways to navigate.</p>
+        <div class="three-grid reveal" >
+            <div class="card" style="text-align:center;">
+                <div style="font-size:clamp(1rem,1.5vw,1.3rem);margin-bottom:0.2em;">&uarr; &darr; &larr; &rarr;</div>
+                <div class="card-header">Arrow Keys</div>
+                <div class="card-body">Navigate between slides</div>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div style="font-size:clamp(1rem,1.5vw,1.3rem);margin-bottom:0.2em;">&#9251;</div>
+                <div class="card-header">Space Bar</div>
+                <div class="card-body">Advance to next slide</div>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div style="font-size:clamp(1rem,1.5vw,1.3rem);margin-bottom:0.2em;">&#8226;&#8226;&#8226;</div>
+                <div class="card-header">Nav Dots</div>
+                <div class="card-body">Click to jump to any slide</div>
+            </div>
+        </div>
+        <div style="height:clamp(0.2rem,0.3vh,0.3rem);"></div>
+        <div class="flow reveal">
+            <div class="flow-node cyan">Scroll / Swipe</div>
+            <div class="flow-node magenta">Touch gestures</div>
+            <div class="flow-node blue">Mouse wheel</div>
+            <div class="flow-node cyan">Page Up/Down</div>
+            <div class="flow-node magenta">Home / End</div>
+        </div>
+    </div>
+    <div class="slide-num">22 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 23 — CUSTOMIZATION: COLORS
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Customization colors">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Post-Generation</div>
+        <h2 class="reveal">Customize Colors</h2>
+        <p class="body-text reveal">Every presentation uses CSS custom properties. Change the <code style="color:var(--accent-cyan);font-size:inherit;">:root</code> block to retheme everything at once.</p>
+        <div class="code-block reveal" >
+            <span class="cmt">/* Find this at the top of &lt;style&gt; */</span><br>
+            <span class="kw">:root</span> {<br>
+            &nbsp;&nbsp;<span class="kw">--bg-primary</span><span class="op">:</span> <span class="str">#0a0f1c</span>;    <span class="cmt">/* Background */</span><br>
+            &nbsp;&nbsp;<span class="kw">--accent-cyan</span><span class="op">:</span> <span class="str">#00ffcc</span>;   <span class="cmt">/* Primary accent */</span><br>
+            &nbsp;&nbsp;<span class="kw">--accent-magenta</span><span class="op">:</span> <span class="str">#ff00aa</span>; <span class="cmt">/* Secondary accent */</span><br>
+            &nbsp;&nbsp;<span class="kw">--text-primary</span><span class="op">:</span> <span class="str">#ffffff</span>;  <span class="cmt">/* Main text */</span><br>
+            &nbsp;&nbsp;<span class="kw">--text-secondary</span><span class="op">:</span> <span class="str">rgba(255,255,255,0.55)</span>;<br>
+            }
+        </div>
+    </div>
+    <div class="slide-num">23 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 24 — CUSTOMIZATION: FONTS & ANIMATIONS
+     ============================================= -->
+<section class="slide grid-bg" aria-label="Customization fonts and animations">
+    <div class="slide-content">
+        <div class="split">
+            <div>
+                <div class="eyebrow reveal">Customize Fonts</div>
+                <div style="height:clamp(0.3rem,0.5vh,0.4rem);"></div>
+                <div class="code-block reveal">
+                    <span class="cmt">/* 1. Change the &lt;link&gt; URL */</span><br>
+                    &lt;<span class="kw">link</span> href=<span class="str">"https://fonts..."</span>&gt;<br><br>
+                    <span class="cmt">/* 2. Update the variables */</span><br>
+                    <span class="kw">--font-display</span><span class="op">:</span> <span class="str">'New Font'</span>;<br>
+                    <span class="kw">--font-body</span><span class="op">:</span> <span class="str">'New Body'</span>;
+                </div>
+                <div style="height:clamp(0.3rem,0.5vh,0.4rem);"></div>
+                <p class="small-text reveal">Fonts sourced from Google Fonts or Fontshare — never system fonts</p>
+            </div>
+            <div>
+                <div class="eyebrow reveal">Customize Animations</div>
+                <div style="height:clamp(0.3rem,0.5vh,0.4rem);"></div>
+                <div class="code-block reveal">
+                    <span class="cmt">/* Modify .reveal for different entrances */</span><br>
+                    .<span class="fn">reveal</span> {<br>
+                    &nbsp;&nbsp;opacity<span class="op">:</span> <span class="num">0</span>;<br>
+                    &nbsp;&nbsp;transform<span class="op">:</span> <span class="fn">translateY</span>(<span class="num">25px</span>);<br>
+                    &nbsp;&nbsp;transition<span class="op">:</span> <span class="num">0.6s</span> <span class="fn">ease</span>;<br>
+                    }<br><br>
+                    <span class="cmt">/* Or use scale, blur, translateX */</span>
+                </div>
+                <div style="height:clamp(0.3rem,0.5vh,0.4rem);"></div>
+                <p class="small-text reveal">Animation reference included in <code style="color:var(--accent-cyan);font-size:inherit;">animation-patterns.md</code></p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">24 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 25 — CSS GOTCHAS
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="CSS gotchas">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal" style="color:var(--accent-magenta);">Watch Out</div>
+        <h2 class="reveal">CSS Gotchas</h2>
+        <p class="body-text reveal">If you edit the CSS after generation, watch out for this silent failure:</p>
+        <div class="code-block reveal" >
+            <span class="cmt">/* WRONG — browser silently ignores, no error! */</span><br>
+            right<span class="op">:</span> <span style="color:#ff6b6b;text-decoration:line-through;">-clamp(28px, 3.5vw, 44px)</span>;<br>
+            margin<span class="op">:</span> <span style="color:#ff6b6b;text-decoration:line-through;">-min(10vw, 100px)</span>;<br><br>
+            <span class="cmt">/* CORRECT — wrap negation in calc() */</span><br>
+            right<span class="op">:</span> <span class="fn">calc</span>(<span class="num">-1</span> * <span class="fn">clamp</span>(<span class="num">28px</span>, <span class="num">3.5vw</span>, <span class="num">44px</span>));<br>
+            margin<span class="op">:</span> <span class="fn">calc</span>(<span class="num">-1</span> * <span class="fn">min</span>(<span class="num">10vw</span>, <span class="num">100px</span>));
+        </div>
+        <p class="small-text reveal">CSS doesn't allow a leading <code style="color:var(--accent-cyan);font-size:inherit;">-</code> before function names. The declaration is silently discarded — no console error. Always use <code style="color:var(--accent-cyan);font-size:inherit;">calc(-1 * ...)</code> to negate.</p>
+    </div>
+    <div class="slide-num">25 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 26 — BEST PRACTICES
+     ============================================= -->
+<section class="slide grid-bg" aria-label="Best practices">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Pro Tips</div>
+        <h2 class="reveal">Best Practices</h2>
+        <div class="four-grid reveal" >
+            <div class="card glow-cyan">
+                <div class="card-header" style="color:var(--accent-cyan);">Prepare Content</div>
+                <div class="card-body">Have text ready or organized notes. Better input = better output.</div>
+            </div>
+            <div class="card glow-magenta">
+                <div class="card-header" style="color:var(--accent-magenta);">Never Cram</div>
+                <div class="card-body">If content overflows, split into multiple slides. Never scroll.</div>
+            </div>
+            <div class="card glow-blue">
+                <div class="card-header" style="color:var(--accent-blue);">Test Sizes</div>
+                <div class="card-body">Check at 1280&times;720 minimum. Use browser DevTools for other sizes.</div>
+            </div>
+            <div class="card" style="border-color:rgba(255,255,255,0.06);">
+                <div class="card-header" style="color:var(--text-primary);">Mix Styles</div>
+                <div class="card-body">Don't see a perfect match? Pick "Mix elements" to combine favorites.</div>
+            </div>
+        </div>
+        <div class="four-grid reveal" style="margin-top:clamp(0.3rem,0.5vh,0.4rem);">
+            <div class="card" style="border-color:rgba(255,255,255,0.06);">
+                <div class="card-header" style="color:var(--text-primary);">Use Images</div>
+                <div class="card-body">Logos and screenshots make presentations feel real. Provide a folder.</div>
+            </div>
+            <div class="card" style="border-color:rgba(255,255,255,0.06);">
+                <div class="card-header" style="color:var(--text-primary);">Enable Editing</div>
+                <div class="card-body">Say "Yes" to inline editing for quick post-generation text fixes.</div>
+            </div>
+            <div class="card" style="border-color:rgba(255,255,255,0.06);">
+                <div class="card-header" style="color:var(--text-primary);">Ask for More</div>
+                <div class="card-body">Not happy with 3 previews? Ask Claude to show you 5 more styles.</div>
+            </div>
+            <div class="card" style="border-color:rgba(255,255,255,0.06);">
+                <div class="card-header" style="color:var(--text-primary);">Enhance Later</div>
+                <div class="card-body">Run <code style="color:var(--accent-cyan);font-size:inherit;">/frontend-slides</code> again on an existing file to improve it.</div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">26 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 27 — FILE ARCHITECTURE
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Architecture">
+    <div class="slide-content centered gap-md">
+        <div class="eyebrow reveal">Under the Hood</div>
+        <h2 class="reveal">Skill Architecture</h2>
+        <p class="body-text reveal">Progressive disclosure: Claude reads a concise map first, then loads supporting files only when needed.</p>
+        <div class="reveal" >
+            <div class="table-row header">
+                <span>File</span>
+                <span>Purpose</span>
+                <span>Loaded When</span>
+            </div>
+            <div class="table-row">
+                <span style="color:var(--accent-cyan);">SKILL.md</span>
+                <span style="color:var(--text-primary);">Core workflow map</span>
+                <span style="color:var(--text-secondary);">Always</span>
+            </div>
+            <div class="table-row">
+                <span style="color:var(--accent-magenta);">STYLE_PRESETS.md</span>
+                <span style="color:var(--text-primary);">12 visual presets</span>
+                <span style="color:var(--text-secondary);">Phase 2</span>
+            </div>
+            <div class="table-row">
+                <span style="color:var(--accent-blue);">viewport-base.css</span>
+                <span style="color:var(--text-primary);">Mandatory responsive CSS</span>
+                <span style="color:var(--text-secondary);">Phase 3</span>
+            </div>
+            <div class="table-row">
+                <span style="color:var(--accent-cyan);">html-template.md</span>
+                <span style="color:var(--text-primary);">HTML + JS reference</span>
+                <span style="color:var(--text-secondary);">Phase 3</span>
+            </div>
+            <div class="table-row">
+                <span style="color:var(--accent-magenta);">animation-patterns.md</span>
+                <span style="color:var(--text-primary);">Animation reference</span>
+                <span style="color:var(--text-secondary);">Phase 3</span>
+            </div>
+            <div class="table-row">
+                <span style="color:var(--accent-blue);">extract-pptx.py</span>
+                <span style="color:var(--text-primary);">PPT extraction</span>
+                <span style="color:var(--text-secondary);">Phase 4</span>
+            </div>
+        </div>
+    </div>
+    <div class="slide-num">27 / 28</div>
+</section>
+
+<!-- =============================================
+     SLIDE 28 — CLOSING
+     ============================================= -->
+<section class="slide grid-bg mesh" aria-label="Closing">
+    <div class="corner corner--tl"></div>
+    <div class="corner corner--br"></div>
+    <div class="particle" style="width:4px;height:4px;background:rgba(0,255,204,0.25);top:22%;left:15%;animation-delay:0s;"></div>
+    <div class="particle" style="width:3px;height:3px;background:rgba(255,0,170,0.2);top:60%;right:15%;animation-delay:2.5s;"></div>
+    <div class="particle" style="width:5px;height:5px;background:rgba(68,136,255,0.2);bottom:28%;left:20%;animation-delay:5s;"></div>
+    <div class="slide-content centered">
+        <div class="badge cyan reveal">Get Started</div>
+        <div style="height:var(--content-gap);"></div>
+        <h1 class="reveal" style="font-size:clamp(2.5rem,7.5vw,6rem);"><span class="gradient-text">Build Something</span> Beautiful</h1>
+        <div style="height:clamp(0.3rem,0.8vh,0.6rem);"></div>
+        <p class="body-text reveal">Type <code style="color:var(--accent-cyan);font-size:inherit;font-family:monospace;">/frontend-slides</code> in Claude Code and let the visual discovery begin.</p>
+        <div style="height:var(--content-gap);"></div>
+        <div class="code-block reveal" style="text-align:center;font-size:var(--subtitle-size);padding:clamp(0.6rem,1.5vh,1rem);">
+            github.com/zarazhangrui/frontend-slides
+        </div>
+        <div style="height:clamp(0.5rem,1vh,0.8rem);"></div>
+        <p class="small-text reveal" style="font-style:italic;">MIT Licensed &middot; 8.2k stars &middot; Created with Claude Code</p>
+    </div>
+    <div class="slide-num">28 / 28</div>
+</section>
+
+<!-- ===========================================
+     JAVASCRIPT: Presentation Controller
+     =========================================== -->
+<script>
+    /* ===========================================
+       SLIDE PRESENTATION CLASS
+       Navigation, scroll-triggered animations, progress
+       =========================================== */
+    class SlidePresentation {
+        constructor() {
+            this.slides = document.querySelectorAll('.slide');
+            this.currentSlide = 0;
+            this.touchStartY = 0;
+
+            this.setupIntersectionObserver();
+            this.setupKeyboardNav();
+            this.setupTouchNav();
+            this.setupWheelNav();
+            this.setupProgressBar();
+            this.setupNavDots();
+
+            // Mark first slide as visible
+            this.slides[0].classList.add('visible');
+        }
+
+        /* Intersection Observer — adds .visible class to trigger CSS animations */
+        setupIntersectionObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        const index = Array.from(this.slides).indexOf(entry.target);
+                        this.currentSlide = index;
+                        this.updateNavDots();
+                        this.updateProgressBar();
+                    }
+                });
+            }, { threshold: 0.5 });
+            this.slides.forEach(slide => observer.observe(slide));
+        }
+
+        /* Keyboard: Arrow keys, Space, Page Up/Down, Home, End */
+        setupKeyboardNav() {
+            document.addEventListener('keydown', (e) => {
+                if (e.target.getAttribute('contenteditable') === 'true') return;
+                switch(e.key) {
+                    case 'ArrowDown': case 'ArrowRight': case ' ': case 'PageDown':
+                        e.preventDefault(); this.goToSlide(this.currentSlide + 1); break;
+                    case 'ArrowUp': case 'ArrowLeft': case 'PageUp':
+                        e.preventDefault(); this.goToSlide(this.currentSlide - 1); break;
+                    case 'Home': e.preventDefault(); this.goToSlide(0); break;
+                    case 'End': e.preventDefault(); this.goToSlide(this.slides.length - 1); break;
+                }
+            });
+        }
+
+        /* Touch: swipe up/down */
+        setupTouchNav() {
+            document.addEventListener('touchstart', (e) => {
+                this.touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+            document.addEventListener('touchend', (e) => {
+                const diff = this.touchStartY - e.changedTouches[0].clientY;
+                if (Math.abs(diff) > 50) {
+                    this.goToSlide(this.currentSlide + (diff > 0 ? 1 : -1));
+                }
+            }, { passive: true });
+        }
+
+        /* Mouse wheel: throttled */
+        setupWheelNav() {
+            let lastWheel = 0;
+            document.addEventListener('wheel', (e) => {
+                const now = Date.now();
+                if (now - lastWheel < 800) return;
+                lastWheel = now;
+                this.goToSlide(this.currentSlide + (e.deltaY > 0 ? 1 : -1));
+            }, { passive: true });
+        }
+
+        /* Progress bar */
+        setupProgressBar() {
+            this.progressBar = document.getElementById('progressBar');
+            this.updateProgressBar();
+        }
+        updateProgressBar() {
+            if (this.progressBar) {
+                this.progressBar.style.width = ((this.currentSlide + 1) / this.slides.length * 100) + '%';
+            }
+        }
+
+        /* Navigation dots */
+        setupNavDots() {
+            const container = document.getElementById('navDots');
+            if (!container) return;
+            this.slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.classList.add('nav-dot');
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => this.goToSlide(i));
+                dot.setAttribute('aria-label', `Slide ${i + 1}`);
+                container.appendChild(dot);
+            });
+        }
+        updateNavDots() {
+            document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === this.currentSlide);
+            });
+        }
+
+        /* Navigate to slide */
+        goToSlide(index) {
+            if (index < 0 || index >= this.slides.length) return;
+            this.slides[index].scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    /* ===========================================
+       INLINE EDITOR
+       Hover hotzone + keyboard toggle + auto-save
+       =========================================== */
+    class InlineEditor {
+        constructor() {
+            this.isActive = false;
+            this.editableSelectors = 'h1, h2, h3, p, li, .card-header, .card-body, .eyebrow, .body-text, .small-text, .t-label, .t-desc, .step-content h3, .step-content p';
+            this.setupHotzone();
+            this.setupKeyboard();
+            this.loadSavedEdits();
+        }
+
+        setupHotzone() {
+            const hotzone = document.getElementById('editHotzone');
+            const toggle = document.getElementById('editToggle');
+            let hideTimeout = null;
+
+            hotzone.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); toggle.classList.add('show'); });
+            hotzone.addEventListener('mouseleave', () => {
+                hideTimeout = setTimeout(() => { if (!this.isActive) toggle.classList.remove('show'); }, 400);
+            });
+            toggle.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); });
+            toggle.addEventListener('mouseleave', () => {
+                hideTimeout = setTimeout(() => { if (!this.isActive) toggle.classList.remove('show'); }, 400);
+            });
+            toggle.addEventListener('click', () => this.toggleEditMode());
+            hotzone.addEventListener('click', () => this.toggleEditMode());
+        }
+
+        setupKeyboard() {
+            document.addEventListener('keydown', (e) => {
+                if ((e.key === 'e' || e.key === 'E') && !e.target.getAttribute('contenteditable')) {
+                    this.toggleEditMode();
+                }
+                if (e.ctrlKey && e.key === 's') {
+                    e.preventDefault();
+                    this.saveEdits();
+                }
+            });
+        }
+
+        toggleEditMode() {
+            this.isActive = !this.isActive;
+            const toggle = document.getElementById('editToggle');
+            const banner = document.getElementById('editBanner');
+            toggle.classList.toggle('active', this.isActive);
+            toggle.textContent = this.isActive ? 'Exit' : 'Edit';
+            banner.classList.toggle('visible', this.isActive);
+            if (this.isActive) toggle.classList.add('show');
+
+            document.querySelectorAll('.slide-content').forEach(content => {
+                content.querySelectorAll(this.editableSelectors).forEach(el => {
+                    el.setAttribute('contenteditable', this.isActive ? 'true' : 'false');
+                    if (!this.isActive) el.removeAttribute('contenteditable');
+                });
+            });
+            if (!this.isActive) this.saveEdits();
+        }
+
+        saveEdits() {
+            const edits = {};
+            document.querySelectorAll('.slide').forEach((slide, si) => {
+                slide.querySelectorAll(this.editableSelectors).forEach((el, ei) => {
+                    edits[`s${si}-e${ei}`] = el.innerHTML;
+                });
+            });
+            localStorage.setItem('fs-tutorial-edits', JSON.stringify(edits));
+        }
+
+        loadSavedEdits() {
+            const saved = localStorage.getItem('fs-tutorial-edits');
+            if (!saved) return;
+            try {
+                const edits = JSON.parse(saved);
+                document.querySelectorAll('.slide').forEach((slide, si) => {
+                    slide.querySelectorAll(this.editableSelectors).forEach((el, ei) => {
+                        const key = `s${si}-e${ei}`;
+                        if (edits[key] !== undefined) el.innerHTML = edits[key];
+                    });
+                });
+            } catch (e) { /* silently fail on corrupted data */ }
+        }
+    }
+
+    /* Initialize */
+    const presentation = new SlidePresentation();
+    const editor = new InlineEditor();
+</script>
+</body>
+</html>
